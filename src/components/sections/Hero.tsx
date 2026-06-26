@@ -12,12 +12,6 @@ import { images } from "@/lib/images";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
-const stats = [
-  { value: "7%", label: "Member hire rate" },
-  { value: "48h", label: "To shortlist" },
-  { value: "₹0", label: "To enrol" },
-];
-
 export function Hero() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -37,12 +31,6 @@ export function Hero() {
     scrollYProgress,
     [0, 0.62],
     [1, reduce ? 1 : 0],
-  );
-  const dockY = useTransform(scrollYProgress, [0, 1], [16, reduce ? 16 : -8]);
-  const dockOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.55],
-    [1, reduce ? 1 : 0.4],
   );
 
   return (
@@ -101,36 +89,6 @@ export function Hero() {
               </div>
             </motion.div>
           </div>
-
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.55,
-              delay: 0.1,
-              ease: [0.23, 1, 0.32, 1],
-            }}
-            style={{ y: dockY, opacity: dockOpacity }}
-            className="wrap w-full"
-          >
-            <div className="hero-stats-dock hover-lift grid grid-cols-3">
-              {stats.map((stat, i) => (
-                <div
-                  key={stat.label}
-                  className={`px-4 py-5 md:px-8 md:py-6 ${
-                    i > 0 ? "border-l border-black/10" : ""
-                  }`}
-                >
-                  <p className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold leading-none tabular-nums tracking-[-0.02em] text-ink">
-                    {stat.value}
-                  </p>
-                  <p className="mt-2 text-xs font-medium text-ink-muted md:text-sm">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>
